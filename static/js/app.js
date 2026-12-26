@@ -2,7 +2,7 @@
 
 import { ApiClient } from "./api/client.js?v=20261227";
 import { AnalysisController } from "./features/analysis.js?v=20261227";
-import { BatchController } from "./features/batch.js?v=20261227";
+import { BatchController } from "./features/batch.js?v=20261227-qc1";
 import { ResultsController } from "./features/results.js?v=20261227-ui2";
 import { WorkflowController } from "./features/workflow.js?v=20261227";
 import { createStore, initialState } from "./state/store.js";
@@ -11,6 +11,8 @@ import { $ } from "./ui/dom.js";
 import { ToastRegion } from "./ui/toast.js";
 import { WorkspaceRenderer } from "./ui/workspace-renderer.js?v=20261227";
 import { ImageViewer } from "./viewer/image-viewer.js";
+
+import { setupReview } from "./features/qc-panel.js?v=20261227-qc1";
 
 const api = new ApiClient();
 const store = createStore(initialState);
@@ -126,6 +128,7 @@ async function refresh(options = {}) {
   }
 }
 
+setupReview(store);
 const results = new ResultsController({
   store,
   api,

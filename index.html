@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="./static/css/viewer.css?v=20261227-ui2" />
     <link rel="stylesheet" href="./static/css/responsive.css?v=20261227-ui2" />
     <link rel="stylesheet" href="./static/css/theme.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/qc-review.css?v=20261227-qc1" />
     <script defer src="./static/js/usage-client.js?v=20261125-usage1"></script>
   </head>
   <body>
@@ -592,7 +593,75 @@
             >
               直径分布
             </button>
+            <button id="tab-review" class="result-tab" type="button" role="tab" aria-selected="false"
+              aria-controls="results-view-review" tabindex="-1">质控复核</button>
           </div>
+
+          <section id="results-view-review" class="result-view qc-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+            <label class="qc-control">复核范围
+              <select id="review-scope">
+                <option value="current">当前图片</option>
+                <option id="review-batch" value="batch" disabled>已确认批次</option>
+              </select>
+            </label>
+            <p id="review-wait" role="status" hidden>正在更新测量与统计，请稍候。如果更新中断，请重新载入工作台。</p>
+            <div id="review-output">
+              <div class="qc-score" role="status">
+                <div><strong id="review-count">0 / 0</strong><span id="review-rate"></span></div>
+                <span id="review-qc"></span>
+              </div>
+              <p id="review-scope-tip"></p>
+              <div id="review-warnings" hidden></div>
+              <div id="review-analysis" hidden>
+                <div id="review-valid">
+                  <div id="review-distribution"></div>
+                  <div class="qc-precision">
+                    <strong id="review-estimate"></strong><span id="review-interval"></span>
+                  </div>
+                  <p id="review-assumption"></p>
+                  <details>
+                    <summary>筛选与标定敏感性</summary>
+                    <label class="qc-control">最低检测置信度
+                      <input id="review-threshold" type="number" min="0" max="1" step="any" value="0.5" required>
+                    </label>
+                    <p id="review-score-result"></p>
+                    <p>仅重筛已纳入、带检测分数的自动记录，不改动正式统计或恢复漏检。检测置信度不表示测宽精度。</p>
+                    <label class="qc-control">标定系数变化 ± %
+                      <input id="review-scale" type="number" min="0" max="25" step="any" value="2" required>
+                    </label>
+                    <p id="review-scale-result"></p>
+                    <p>固定像素宽度，模拟全部 nm/px 同比例变动。2% 是示例情景，请按标尺误差修改。</p>
+                  </details>
+                </div>
+                <p id="review-invalid" role="alert" hidden>请输入 0–1 的检测置信度与 0–25% 的标定变化。</p>
+                <div class="qc-exports">
+                  <button id="review-export-csv" class="button button-secondary" type="button" disabled>复核 CSV</button>
+                  <button id="review-export-json" class="button button-secondary" type="button" disabled>复核 JSON</button>
+                </div>
+                <details open>
+                  <summary>复核清单与记录定位</summary>
+                  <p id="review-review-tip"></p>
+                  <div id="review-records"></div>
+                  <div id="review-nav" hidden>
+                    <button type="button" id="review-prev">上一页</button><span id="review-position"></span>
+                    <button type="button" id="review-next">下一页</button>
+                  </div>
+                </details>
+                <details open>
+                  <summary>排除原因与分层偏差</summary>
+                  <div id="review-groups"></div>
+                  <p>按记录中的方法及壁型标签分层，未知标签单列。不同测量来源、图片和样本数量会影响可比性。</p>
+                </details>
+                <details>
+                  <summary>计算口径与可追溯性</summary>
+                  <p>分母为测量记录数。仅使用服务端明确纳入、有有效标定及正有限管径的记录，过期或图像版本冲突的记录单列。测量条数不代表独立碳管根数。</p>
+                  <p>分位数采用排序后线性插值，横线覆盖 P10–P90，方框为 Q1–Q3。MAD 为管径相对中位数的绝对偏差中位数。</p>
+                  <p>均值区间采用固定种子 20261227 的 2,000 次有放回 Bootstrap，取 2.5% 和 97.5% 分位数。样本不足、无变异或校验不通过时不报告。不包含标定系统误差、漏检和取景偏差。</p>
+                  <p>本页在浏览器本地复核。导出仅含图像摘要、文件名、记录标识、测量结果、QC 与复核参数，不含图像或会话令牌。</p>
+                </details>
+              </div>
+            </div>
+          </section>
 
           <div
             id="results-view-table"
@@ -853,6 +922,6 @@
     ></div>
 
     <script src="./static/js/runtime-config.js"></script>
-    <script type="module" src="./static/js/app.js?v=20261227-ui2"></script>
+    <script type="module" src="./static/js/app.js?v=20261227-qc1"></script>
   </body>
 </html>
