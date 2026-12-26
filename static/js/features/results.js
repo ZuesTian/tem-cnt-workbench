@@ -34,9 +34,9 @@ export function resultGuidance(statistics, scaleSet) {
   if (!total) {
     return {
       kind: "empty",
-      mark: "01",
+      mark: "i",
       title: "还没有分析结果",
-      detail: "完成左侧三步流程后，结果会出现在这里。",
+      detail: "完成校准和测量后，可查看管径分布。",
     };
   }
   if (!scaleSet) {

@@ -308,7 +308,7 @@ export class BatchController {
     this.statusMessage = `正在载入 ${item.name}…`;
     this.publish();
     try {
-      const snapshot = await this.workflow.upload(item.file);
+      const snapshot = await this.workflow.upload(item.file, { fromBatch: true });
       if (!snapshot) throw new Error("图像载入失败");
       if (item.checkpoint) {
         const restored = await this.api.restoreCheckpoint(item.checkpoint);

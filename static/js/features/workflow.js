@@ -81,9 +81,8 @@ export class WorkflowController {
   }
 
   openFilePicker() {
-    const task = this.store.getState().task;
-    if (task && ["queued", "running", "cancelling"].includes(task.state)) {
-      this.toast.show("分析进行中，请先取消或等待完成。", "warning");
+    if (this.isActive() || this.store.getState().batch?.active) {
+      this.toast.show("请等待当前操作完成或退出批处理后再导入图像。", "warning");
       return;
     }
     this.fileInput.click();
@@ -157,7 +156,11 @@ export class WorkflowController {
     await this.upload(file);
   }
 
-  async upload(file) {
+  async upload(file, { fromBatch = false } = {}) {
+    if (this.isActive() || (!fromBatch && this.store.getState().batch?.active)) {
+      this.toast.show("请等待当前操作完成或退出批处理后再导入图像。", "warning");
+      return null;
+    }
     const allowed = /\.(tif|tiff|jpe?g|png|bmp)$/i.test(file.name);
     if (!allowed) {
       this.toast.show("请选择 PNG、JPG、TIFF 或 BMP 图像。", "warning");
@@ -178,6 +181,7 @@ export class WorkflowController {
       this.setScaleMessage("尚未校准");
       const snapshot = await this.api.uploadImage(file);
       this.store.dispatch({ type: "RESET_IMAGE_STATE" });
+      this.setRoi(null);
       await this.applySnapshot(snapshot, { loadImage: true });
       await this.refresh({ session: false });
       this.toast.show("图像已载入，可继续设置比例尺。");
@@ -314,6 +318,7 @@ export class WorkflowController {
   }
 
   async handleSelection(detail) {
+    if (this.isActive()) return;
     if (detail.type === "measure") {
       const measure = () => this.manualMeasure(detail.p1, detail.p2);
       this.measurementQueue = this.measurementQueue.then(measure, measure);
@@ -423,9 +428,9 @@ export class WorkflowController {
   }
 
   isActive() {
-    const task = this.store.getState().task;
+    const { task, ui } = this.store.getState();
     return Boolean(
-      task && ["queued", "running", "cancelling"].includes(task.state),
+      ui.imageLoading || ui.analysisPending || (task && ["queued", "running", "cancelling"].includes(task.state)),
     );
   }
 }

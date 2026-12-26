@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f3f5f0" />
+    <meta name="theme-color" content="#f2f5fa" />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
@@ -14,35 +14,35 @@
     />
     <title>TEM CNT Analyzer · 科研分析工作台</title>
     <script src="./static/js/theme.js?v=20261125"></script>
-    <link rel="stylesheet" href="./static/css/tokens.css" />
-    <link rel="stylesheet" href="./static/css/base.css" />
-    <link rel="stylesheet" href="./static/css/layout.css" />
-    <link rel="stylesheet" href="./static/css/components.css" />
-    <link rel="stylesheet" href="./static/css/viewer.css" />
-    <link rel="stylesheet" href="./static/css/responsive.css" />
-    <link rel="stylesheet" href="./static/css/theme.css?v=20261125" />
+    <link rel="stylesheet" href="./static/css/tokens.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/base.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/layout.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/components.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/viewer.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/responsive.css?v=20261227-ui2" />
+    <link rel="stylesheet" href="./static/css/theme.css?v=20261227-ui2" />
     <script defer src="./static/js/usage-client.js?v=20261125-usage1"></script>
-</head>
+  </head>
   <body>
     <div id="app-shell" class="app-shell">
       <header class="app-header">
         <a class="brand" href="./" aria-label="TEM CNT Analyzer 首页">
-          <span class="brand-mark" aria-hidden="true">CNT</span>
+          <span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/><path stroke="#fff" d="m7.5 4.5 9 5v5m0 0L12 17l-4.5-2.5v-5l9-5"/></svg></span>
           <span class="brand-copy">
             <strong>TEM CNT Analyzer</strong>
-            <small>云端科研图像分析</small>
+            <small>透射电镜 · 碳管测量</small>
           </span>
         </a>
 
-        <div class="header-session" id="session-state">
+        <div class="header-session" id="session-state" role="status">
           <span class="session-dot" aria-hidden="true"></span>
           <span id="header-status">正在连接分析服务…</span>
         </div>
 
         <div class="header-actions">
-          <a class="button button-quiet portal-link" href="https://zuestian.github.io/Cnanotools/">返回 CNT LAB</a>
+          <a class="button button-quiet portal-link" aria-label="返回 CNT LAB" href="https://zuestian.github.io/Cnanotools/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18"/></svg><span>返回 CNT LAB</span></a>
           <button class="button button-quiet theme-toggle" type="button" data-theme-toggle>
-            <span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>深色</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9.1 9.1 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span data-theme-label>深色</span>
           </button>
           <button
             id="btn-report"
@@ -50,18 +50,18 @@
             type="button"
             disabled
           >
-            分析报告
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7zM14 2v5h5M9 17v-3m3 3v-6m3 6v-4"/></svg><span>分析报告</span>
           </button>
           <button
-            id="btn-export-csv"
+            id="btn-export-csv" aria-label="导出 CSV"
             class="button button-secondary"
             type="button"
             disabled
           >
-            导出 CSV
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg><span>导出 CSV</span>
           </button>
-          <button id="btn-open" class="button button-primary" type="button">
-            导入图像
+          <button id="btn-open" class="button button-primary" type="button" aria-label="导入图像">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 15V3m-5 5 5-5 5 5"/></svg><span>导入图像</span>
           </button>
         </div>
       </header>
@@ -69,10 +69,7 @@
       <main class="workspace">
         <aside class="workflow-panel" aria-label="分析流程">
           <div class="panel-heading workflow-heading">
-            <div>
-              <span class="eyebrow">WORKFLOW</span>
-              <h1>分析流程</h1>
-            </div>
+            <h1><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l1.7 2L8 3M11 5h10M3 12l1.7 2L8 10m3 2h10M3 19h4m4 0h10"/></svg>分析流程</h1>
             <span id="workflow-progress" class="progress-badge">0 / 3</span>
           </div>
 
@@ -150,14 +147,11 @@
               <div class="step-rail"><span>1</span></div>
               <div class="step-content">
                 <div class="step-title-row">
-                  <div>
-                    <span class="step-kicker">输入</span>
-                    <h2>载入 TEM 图像</h2>
-                  </div>
+                  <h2>载入 TEM 图像</h2>
                   <span id="step-image-state" class="step-state">当前步骤</span>
                 </div>
                 <p class="step-description">
-                  图像会发送到云端临时处理，不会持久保存。
+                  云端临时处理，不留存图像。
                 </p>
                 <div class="input-choice-grid">
                   <button
@@ -165,14 +159,14 @@
                     class="button button-secondary"
                     type="button"
                   >
-                    选择单张
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 17l5-5 4 4 3-3 6 6M16 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><span>选择单张</span>
                   </button>
                   <button
                     id="btn-open-folder"
                     class="button button-secondary"
                     type="button"
                   >
-                    选择文件夹
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM3 10h18"/></svg><span>选择文件夹</span>
                   </button>
                 </div>
                 <div id="image-summary" class="file-summary" hidden>
@@ -189,14 +183,11 @@
               <div class="step-rail"><span>2</span></div>
               <div class="step-content">
                 <div class="step-title-row">
-                  <div>
-                    <span class="step-kicker">校准</span>
-                    <h2>设置比例尺</h2>
-                  </div>
+                  <h2>设置比例尺</h2>
                   <span id="step-scale-state" class="step-state">等待图像</span>
                 </div>
                 <p class="step-description">
-                  先确认图中标尺长度，再将像素换算为纳米。
+                  确认标尺长度，将像素换算为纳米。
                 </p>
                 <div
                   class="calibration-methods"
@@ -273,16 +264,13 @@
               <div class="step-rail"><span>3</span></div>
               <div class="step-content">
                 <div class="step-title-row">
-                  <div>
-                    <span class="step-kicker">分析</span>
-                    <h2>检测与测量</h2>
-                  </div>
+                  <h2>检测与测量</h2>
                   <span id="step-analysis-state" class="step-state"
                     >等待校准</span
                   >
                 </div>
                 <p class="step-description">
-                  自动识别 CNT，逐条测量并执行正式统计 QC。
+                  逐根测量碳管并进行统计质控。
                 </p>
                 <button
                   id="btn-run-yolo"
@@ -290,7 +278,7 @@
                   type="button"
                   disabled
                 >
-                  <span id="run-label">开始自动分析</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg><span id="run-label">开始自动分析</span>
                 </button>
                 <button
                   id="btn-cancel-analysis"
@@ -440,6 +428,7 @@
         <section class="viewer-panel" aria-label="TEM 图像查看器">
           <header class="viewer-header">
             <div class="viewer-file">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 17l5-5 4 4 3-3 6 6M16 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>
               <strong id="viewer-file-name">尚未载入图像</strong
               ><span id="viewer-file-meta">导入图像后即可开始</span>
             </div>
@@ -472,16 +461,15 @@
               aria-live="polite"
               hidden
             >
-              <span class="instruction-mark" aria-hidden="true">1→2</span>
+              <span class="instruction-mark" aria-hidden="true">1 → 2</span>
               <span id="canvas-instruction-text"></span>
             </div>
             <button id="canvas-placeholder" class="drop-zone" type="button">
-              <span class="drop-zone-mark" aria-hidden="true">＋</span>
-              <strong>导入一张 TEM 图像</strong>
-              <span>拖放、点击选择，或按 Ctrl+V 粘贴截图</span>
-              <small
-                >PNG · JPG · TIFF · BMP，剪贴板图像同样受大小与像素限制</small
-              >
+              <span class="drop-illustration" aria-hidden="true"></span>
+              <strong>导入 TEM 图像</strong>
+              <span>拖放图像到这里，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴</span>
+              <span class="drop-action"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v4h16v-4M12 15V3m-5 5 5-5 5 5"/></svg>选择图像</span>
+              <small>PNG · JPG · TIFF · BMP<span>剪贴板图像同样受大小与像素限制</span></small>
             </button>
             <div
               id="analysis-overlay"
@@ -494,44 +482,45 @@
               <strong id="analysis-title">正在分析图像</strong>
               <span id="analysis-detail">加载模型并识别 CNT…</span>
             </div>
-            <div class="canvas-toolbar" role="toolbar" aria-label="图像工具">
-              <button
-                id="btn-pan-mode"
-                class="canvas-tool is-active"
-                type="button"
-                aria-pressed="true"
-              >
-                浏览 <kbd>V</kbd>
-              </button>
-              <button
-                id="btn-measure-mode"
-                class="canvas-tool"
-                type="button"
-                aria-pressed="false"
-              >
-                连续测量 <kbd>M</kbd>
-              </button>
-              <span class="toolbar-divider" aria-hidden="true"></span>
-              <button
-                id="btn-zoom-out"
-                class="canvas-tool square"
-                type="button"
-                aria-label="缩小"
-              >
-                −
-              </button>
-              <button id="btn-fit" class="canvas-tool" type="button">
-                适应
-              </button>
-              <button
-                id="btn-zoom-in"
-                class="canvas-tool square"
-                type="button"
-                aria-label="放大"
-              >
-                ＋
-              </button>
-            </div>
+          </div>
+
+          <div class="canvas-toolbar" role="toolbar" aria-label="图像工具">
+            <button
+              id="btn-pan-mode"
+              class="canvas-tool is-active"
+              type="button"
+              aria-pressed="true"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M12 3v18M9 6l3-3 3 3m-9 9-3-3 3-3m12 0 3 3-3 3m-9 3 3 3 3-3"/></svg>浏览 <kbd>V</kbd>
+            </button>
+            <button
+              id="btn-measure-mode"
+              class="canvas-tool"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21zM6 12l2 2m1-5 2 2m1-5 2 2"/></svg>连续测量 <kbd>M</kbd>
+            </button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button
+              id="btn-zoom-out"
+              class="canvas-tool square"
+              type="button"
+              aria-label="缩小"
+            >
+              −
+            </button>
+            <button id="btn-fit" class="canvas-tool" type="button">
+              适应
+            </button>
+            <button
+              id="btn-zoom-in"
+              class="canvas-tool square"
+              type="button"
+              aria-label="放大"
+            >
+              ＋
+            </button>
           </div>
 
           <footer class="viewer-footer">
@@ -543,10 +532,7 @@
 
         <aside id="results-panel" class="results-panel" aria-label="分析结果">
           <div class="panel-heading results-heading">
-            <div>
-              <span class="eyebrow">RESULTS</span>
-              <h2>分析结果</h2>
-            </div>
+            <h2><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-5m7 5V4m7 12V8"/></svg>分析结果</h2>
             <div class="heading-actions">
               <span id="result-count-badge" class="count-badge">0 条</span
               ><button
@@ -576,10 +562,10 @@
           </div>
 
           <div id="result-guidance" class="result-guidance" role="status">
-            <span class="guidance-mark" aria-hidden="true">01</span>
+            <span class="guidance-mark" aria-hidden="true">i</span>
             <p>
               <strong>还没有分析结果</strong
-              ><br />完成左侧三步流程后，结果会出现在这里。
+              ><br />完成校准和测量后，可查看管径分布。
             </p>
           </div>
 
@@ -867,6 +853,6 @@
     ></div>
 
     <script src="./static/js/runtime-config.js"></script>
-    <script type="module" src="./static/js/app.js?v=20261125"></script>
+    <script type="module" src="./static/js/app.js?v=20261227-ui2"></script>
   </body>
 </html>

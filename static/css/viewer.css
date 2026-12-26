@@ -39,6 +39,7 @@
   top: var(--space-3);
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
   max-width: min(560px, calc(100% - 32px));
   display: flex;
   align-items: center;
@@ -75,60 +76,101 @@
 
 .drop-zone {
   position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: min(420px, calc(100% - 40px));
-  min-height: 230px;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  border: 1px dashed var(--viewer-drop-border);
-  border-radius: var(--radius-lg);
-  color: var(--viewer-drop-text);
-  background: var(--viewer-drop-background);
-  transition:
-    border-color var(--transition-normal),
-    background var(--transition-normal),
-    transform var(--transition-normal);
+  gap: 12px;
+  padding: 0 14px 5%;
+  border: 0;
+  color: #c3d4ed;
+  background:
+    linear-gradient(to bottom, #071223 42%, transparent),
+    radial-gradient(ellipse at 50% 97%, #103560a6, transparent 58%),
+    radial-gradient(#4e759736 1px, transparent 1.2px) center / 20px 20px,
+    #071223;
+  font-size: 14px;
+  touch-action: pan-y;
 }
-.drop-zone:hover,
-.canvas-stage.is-dragover .drop-zone {
-  border-color: var(--viewer-drop-hover-border);
-  background: var(--viewer-drop-hover-background);
-}
-.drop-zone.hidden {
-  display: none;
-}
-.drop-zone-mark {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--viewer-drop-border);
-  border-radius: 50%;
-  color: var(--viewer-drop-mark);
-  font-size: 28px;
+.drop-illustration {
+  width: calc(100% + 28px);
+  height: min(49%, 380px);
+  background: url("../nanotube.webp") 41% center / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 60%, transparent 100%);
+  transition: transform 350ms ease;
 }
 .drop-zone strong {
-  font-size: 15px;
+  font-size: clamp(22px, 1.85vw, 30px);
+  font-weight: 650;
+  color: #fff;
+  letter-spacing: 0.02em;
 }
-.drop-zone span {
-  color: var(--viewer-drop-muted);
+.drop-zone kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid #3c5576;
+  border-radius: 5px;
+  background: #112740;
+  font: 13px/1.2 var(--font-mono);
+}
+.drop-zone small span::before {
+  content: " · ";
 }
 .drop-zone small {
-  margin-top: var(--space-2);
-  color: var(--viewer-drop-subtle);
   font-size: 12px;
+  color: #9baecc;
 }
-
+.drop-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin: 10px 0 3px;
+  padding: 10px 25px;
+  border-radius: 9px;
+  border: 1px solid #3885fc;
+  color: white;
+  background: var(--color-primary);
+  box-shadow: 0 5px 25px rgb(25 107 251 / 24%);
+  font-weight: 650;
+  transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.drop-zone:hover .drop-action,
+.canvas-stage.is-dragover .drop-action {
+  background: var(--color-primary-hover);
+  box-shadow: 0 5px 30px rgb(42 131 255 / 45%);
+}
+.drop-zone:hover .drop-illustration {
+  transform: scale(1.035);
+}
+.drop-zone:focus-visible,
+.canvas-stage.is-dragover .drop-zone {
+  outline: 2px dashed #60dcff;
+  outline-offset: -9px;
+}
+.drop-zone.hidden,
+.canvas-stage:has(.drop-zone:not([hidden], .hidden)) + .canvas-toolbar {
+  display: none;
+}
+.canvas-stage:has(.drop-zone:not([hidden], .hidden)) {
+  touch-action: pan-y;
+}
+@media (max-height: 630px) and (min-width: 800px) {
+  .drop-zone {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .drop-illustration {
+    height: 40%;
+  }
+}
 .canvas-toolbar {
-  position: absolute;
-  z-index: var(--z-toolbar);
-  left: 50%;
-  bottom: var(--space-4);
-  transform: translateX(-50%);
+  justify-self: center;
+  margin: 6px 0 10px;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -139,13 +181,19 @@
   box-shadow: var(--viewer-toolbar-shadow);
 }
 .canvas-tool {
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
+  font-size: 13px;
   border-radius: var(--radius-sm);
   padding: 7px 10px;
   color: var(--viewer-toolbar-text);
   background: transparent;
   white-space: nowrap;
+}
+.canvas-tool .icon {
+  margin-right: 6px;
+  width: 16px;
+  height: 16px;
 }
 .canvas-tool:hover:not(:disabled),
 .canvas-tool.is-active {
@@ -156,7 +204,7 @@
   box-shadow: inset 0 0 0 1px var(--viewer-toolbar-active-ring);
 }
 .canvas-tool.square {
-  width: 40px;
+  width: 44px;
   padding: 0;
   font-size: 20px;
 }

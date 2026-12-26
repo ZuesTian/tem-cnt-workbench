@@ -13,7 +13,7 @@ body {
   margin: 0;
   color: var(--color-text);
   background: var(--color-app);
-  font: 13px/1.5 var(--font-sans);
+  font: 14px/1.5 var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -34,7 +34,7 @@ button:disabled,
 input:disabled,
 select:disabled {
   cursor: not-allowed;
-  opacity: 0.52;
+  opacity: 0.6;
 }
 
 button,
@@ -43,6 +43,7 @@ select {
   min-height: var(--control-height);
 }
 
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -94,6 +95,7 @@ hr {
 input[type="text"],
 input[type="number"],
 select {
+  min-width: 0;
   width: 100%;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
@@ -113,10 +115,12 @@ select:focus {
 }
 
 input[type="range"] {
+  margin: 0;
   width: 100%;
   accent-color: var(--color-accent);
 }
 input[type="checkbox"] {
+  min-height: 0;
   width: 18px;
   height: 18px;
   accent-color: var(--color-accent);
@@ -134,6 +138,14 @@ th {
 }
 td {
   color: var(--color-text);
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
 }
 
 .sr-only {

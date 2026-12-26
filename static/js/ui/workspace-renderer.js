@@ -24,7 +24,7 @@ export class WorkspaceRenderer {
     const scaleSet = Boolean(snapshot?.calibration?.nm_per_pixel);
     const hasResults = state.measurements.length > 0;
     const batchActive = state.batch?.active === true;
-    const unavailable = active || state.ui.imageLoading;
+    const unavailable = active || state.ui.imageLoading || state.ui.analysisPending;
 
     this.viewer.setOverlays({
       boxes: state.boxes,
@@ -45,6 +45,10 @@ export class WorkspaceRenderer {
     });
     this.renderWorkflow({ image, scaleSet, hasResults });
     this.renderImageMetadata({ snapshot, image, scaleSet, state });
+    if (state.ui.analysisPending) {
+      $("#run-label").textContent = "正在启动分析…";
+      $("#model-status").textContent = "正在校验模型并提交任务…";
+    }
 
     if (scaleSet)
       this.workflow.setScaleMessage(
@@ -153,7 +157,7 @@ export class WorkspaceRenderer {
       "#btn-save-image",
       "#mobile-annotated",
     ].forEach((selector) => {
-      $(selector).disabled = !hasResults || active;
+      $(selector).disabled = !hasResults || unavailable;
     });
   }
 

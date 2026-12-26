@@ -12,18 +12,18 @@ export function resolveApiBase(location = window.location) {
   return location.hostname === "zuestian.github.io" ? PUBLIC_API_BASE : "";
 }
 
-function readStoredSession(storage = window.sessionStorage) {
+function readStoredSession(storage) {
   try {
-    return storage.getItem(SESSION_STORAGE_KEY) || "";
+    return storage?.getItem(SESSION_STORAGE_KEY) || "";
   } catch {
     return "";
   }
 }
 
-function storeSession(value, storage = window.sessionStorage) {
+function storeSession(value, storage) {
   if (!value) return;
   try {
-    storage.setItem(SESSION_STORAGE_KEY, value);
+    storage?.setItem(SESSION_STORAGE_KEY, value);
   } catch {
     // Private browsing can disable sessionStorage; the response header still works.
   }
@@ -58,7 +58,11 @@ export class ApiClient {
   /** @param {{baseUrl?:string, storage?:Storage}} [options] */
   constructor(options = {}) {
     this.baseUrl = (options.baseUrl ?? resolveApiBase()).replace(/\/$/, "");
-    this.storage = options.storage || window.sessionStorage;
+    try {
+      this.storage = options.storage ?? window.sessionStorage;
+    } catch {
+      this.storage = null;
+    }
     this.sessionId = readStoredSession(this.storage);
     this.publicMode = Boolean(this.baseUrl);
   }

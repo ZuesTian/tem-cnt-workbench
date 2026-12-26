@@ -1,15 +1,15 @@
 // @ts-check
 
-import { ApiClient } from "./api/client.js";
-import { AnalysisController } from "./features/analysis.js";
-import { BatchController } from "./features/batch.js";
-import { ResultsController } from "./features/results.js";
-import { WorkflowController } from "./features/workflow.js?v=20261125";
+import { ApiClient } from "./api/client.js?v=20261227";
+import { AnalysisController } from "./features/analysis.js?v=20261227";
+import { BatchController } from "./features/batch.js?v=20261227";
+import { ResultsController } from "./features/results.js?v=20261227-ui2";
+import { WorkflowController } from "./features/workflow.js?v=20261227";
 import { createStore, initialState } from "./state/store.js";
 import { Dialog } from "./ui/dialog.js";
 import { $ } from "./ui/dom.js";
 import { ToastRegion } from "./ui/toast.js";
-import { WorkspaceRenderer } from "./ui/workspace-renderer.js";
+import { WorkspaceRenderer } from "./ui/workspace-renderer.js?v=20261227";
 import { ImageViewer } from "./viewer/image-viewer.js";
 
 const api = new ApiClient();
@@ -63,6 +63,8 @@ async function applySnapshot(snapshot, options = {}) {
       }
       loadedRevision = image.revision;
       $("#canvas-placeholder").classList.add("hidden");
+      // Revealing the tool row changes the available canvas height.
+      viewer.fitToWindow();
     } finally {
       store.dispatch({ type: "UI_PATCH", payload: { imageLoading: false } });
     }
@@ -146,7 +148,6 @@ analysis = new AnalysisController({
   store,
   api,
   toast,
-  applySnapshot,
   refresh,
   onSettled: (task) => batch?.onAnalysisSettled(task),
 });
@@ -217,10 +218,12 @@ function setupShellInteractions() {
   const openResults = () => {
     document.body.classList.add("results-open");
     $("#btn-results-drawer").setAttribute("aria-expanded", "true");
+    $("#btn-close-results").focus();
   };
   const closeResults = () => {
     document.body.classList.remove("results-open");
     $("#btn-results-drawer").setAttribute("aria-expanded", "false");
+    $("#btn-results-drawer").focus();
   };
   $("#btn-results-drawer").addEventListener("click", () =>
     document.body.classList.contains("results-open")

@@ -8,14 +8,12 @@ export class AnalysisController {
     store,
     api,
     toast,
-    applySnapshot,
     refresh,
     onSettled = () => {},
   }) {
     this.store = store;
     this.api = api;
     this.toast = toast;
-    this.applySnapshot = applySnapshot;
     this.refresh = refresh;
     this.onSettled = /** @type {(task:any) => unknown} */ (onSettled);
     this.pollTimer = 0;
@@ -45,13 +43,20 @@ export class AnalysisController {
       this.toast.show("请先完成比例尺校准。", "warning");
       return;
     }
-    if (state.task && ACTIVE.has(state.task.state)) return;
+    if (state.ui.analysisPending || state.ui.imageLoading || (state.task && ACTIVE.has(state.task.state))) return;
+    this.store.dispatch({ type: "UI_PATCH", payload: { analysisPending: true } });
     try {
       $("#model-status").textContent = "正在校验并加载模型…";
       const modelPath = this.api.publicMode
         ? ""
         : $("#model-path").value.trim();
       const model = await this.api.loadModel(modelPath);
+      const current = this.store.getState().snapshot;
+      if (!current?.image || current.image.revision !== state.snapshot.image.revision ||
+          current.image.sha256 !== state.snapshot.image.sha256 ||
+          current.calibration?.nm_per_pixel !== state.snapshot.calibration.nm_per_pixel) {
+        throw new Error("图像或标定已变化，请确认后重新分析。");
+      }
       $("#model-status").textContent =
         `${model.reused ? "已复用" : "已加载"}：${model.path} · SHA ${model.sha256.slice(0, 10)}…`;
       this.store.dispatch({ type: "UI_PATCH", payload: { modelDirty: false } });
@@ -64,15 +69,21 @@ export class AnalysisController {
       };
       const task = await this.api.startDetection(parameters);
       this.store.dispatch({ type: "TASK_RECEIVED", payload: task });
-      const snapshot = await this.api.getSession();
-      await this.applySnapshot(snapshot, { loadImage: false });
       this.toast.show("分析任务已开始。");
       this.resume(task.task_id);
       return task;
     } catch (error) {
-      this.toast.show(error.message || "无法启动分析。", "error");
       await this.refresh().catch(() => {});
+      const active = this.store.getState().task;
+      if (active?.task_id && ACTIVE.has(active.state)) {
+        this.resume(active.task_id);
+        this.toast.show("已恢复服务器上的分析任务。", "warning");
+        return active;
+      }
+      this.toast.show(error.message || "无法启动分析。", "error");
       return null;
+    } finally {
+      this.store.dispatch({ type: "UI_PATCH", payload: { analysisPending: false } });
     }
   }
 
@@ -85,19 +96,21 @@ export class AnalysisController {
       try {
         const task = await this.api.getTask(taskId);
         if (generation !== this.pollGeneration) return;
-        failures = 0;
-        this.store.dispatch({ type: "TASK_RECEIVED", payload: task });
         if (ACTIVE.has(task.state)) {
+          failures = 0;
+          this.store.dispatch({ type: "TASK_RECEIVED", payload: task });
           this.pollTimer = window.setTimeout(poll, 700);
           return;
         }
+        // A failed result refresh must count towards the same retry budget.
+        await this.refresh();
+        if (generation !== this.pollGeneration) return;
         this.store.dispatch({ type: "TASK_CLEARED" });
         if (task.state === "completed") {
           this.store.dispatch({
             type: "RUN_RECEIVED",
             payload: task.result || {},
           });
-          await this.refresh();
           const stats = task.result?.statistics;
           const kind = stats?.status === "ready" ? "success" : "warning";
           const message =
@@ -106,10 +119,8 @@ export class AnalysisController {
               : `分析完成：${task.result?.count || 0} 个检测，${stats?.included_count || 0} 条纳入统计。`;
           this.toast.show(message, kind);
         } else if (task.state === "cancelled") {
-          await this.refresh();
           this.toast.show("分析已取消，未写入本次结果。", "warning");
         } else {
-          await this.refresh();
           this.toast.show(task.error?.message || "分析失败。", "error");
         }
         await Promise.resolve(this.onSettled(task)).catch((error) => {
@@ -132,6 +143,7 @@ export class AnalysisController {
     if (!task || !ACTIVE.has(task.state)) return;
     try {
       const updated = await this.api.cancelTask(task.task_id);
+      if (this.store.getState().task?.task_id !== task.task_id) return;
       this.store.dispatch({ type: "TASK_RECEIVED", payload: updated });
       this.toast.show("正在停止：当前推理调用结束后将丢弃结果。", "warning");
     } catch (error) {
