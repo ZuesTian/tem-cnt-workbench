@@ -247,6 +247,9 @@ export class WorkflowController {
     }
     try {
       const result = await this.api.setScale(nm, pixels);
+      // Applying the snapshot enables measurement before the statistics refresh finishes.
+      this.viewer.setOverlays({ scaleBox: null });
+      this.viewer.setMode("pan");
       await this.applySnapshot(result.session, { loadImage: false });
       await this.refresh({ session: false });
       const extra = result.invalidated_measurements
@@ -256,8 +259,6 @@ export class WorkflowController {
         `校准完成 · ${Number(result.nm_per_pixel).toFixed(6)} nm/px${extra}`,
         result.invalidated_measurements ? "warning" : "success",
       );
-      this.viewer.setOverlays({ scaleBox: null });
-      this.viewer.setMode("pan");
       this.toast.show("比例尺已保存，所有测量已按像素原值更新。");
       Promise.resolve(this.onScaleApplied(result)).catch((error) => {
         this.toast.show(error.message || "自动启动批处理分析失败。", "error");

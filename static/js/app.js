@@ -4,7 +4,7 @@ import { ApiClient } from "./api/client.js?v=20261227";
 import { AnalysisController } from "./features/analysis.js?v=20261227";
 import { BatchController } from "./features/batch.js?v=20261227-qc1";
 import { ResultsController } from "./features/results.js?v=20261227-ui2";
-import { WorkflowController } from "./features/workflow.js?v=20261227";
+import { WorkflowController } from "./features/workflow.js?v=20261227-qc2";
 import { createStore, initialState } from "./state/store.js";
 import { Dialog } from "./ui/dialog.js";
 import { $ } from "./ui/dom.js";

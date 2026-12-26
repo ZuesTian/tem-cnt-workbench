@@ -84,8 +84,24 @@ def run(browser, root):
     expect(page.locator("#image-filename")).to_have_text("synthetic.png")
     page.fill("#scale-nm","10")
     page.fill("#scale-px","100")
+    # Simulate a slow statistics refresh after the calibration is already displayed.
+    page.evaluate("""() => {
+      const original = window.fetch;
+      window.fetch = async (...args) => {
+        const response = await original(...args);
+        if (response.url.includes('/api/data/statistics')) {
+          window.fetch = original;
+          await new Promise(resolve => window.releaseStats = resolve);
+        }
+        return response;
+      };
+    }""")
     page.click("#btn-apply-scale")
+    page.wait_for_function("typeof window.releaseStats === 'function'")
     page.click("#btn-measure-mode")
+    page.evaluate("window.releaseStats()")
+    expect(page.locator("#toast-region")).to_contain_text("比例尺已保存")
+    expect(page.locator("#btn-measure-mode")).to_have_attribute("aria-pressed", "true")
     rect = page.locator("#main-canvas").bounding_box()
     x, y = rect["x"] + rect["width"]/2, rect["y"] + rect["height"]/2
     page.mouse.move(x,y-30)
